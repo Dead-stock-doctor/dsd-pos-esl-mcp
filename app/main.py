@@ -5,6 +5,7 @@ from fastmcp import FastMCP
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 
+from dsd_common.metrics import instrument
 from dsd_common.redis_client import init_redis
 
 from .settings import settings
@@ -29,3 +30,4 @@ async def health(_: Request) -> JSONResponse:
 
 
 app = mcp.http_app()
+instrument(app)  # D61
