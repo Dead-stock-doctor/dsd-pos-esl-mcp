@@ -1,3 +1,29 @@
+<!-- repo-header -->
+# dsd-pos-esl-mcp
+
+Part of Dead Stock Doctor: the whole system, its docs and how to run it are in [dead-stock-doctor/dsd-platform](https://github.com/dead-stock-doctor/dsd-platform).
+
+- **Owner:** Mohammad (B), team `@dead-stock-doctor/team-orchestration`
+- **Port:** 8105
+- **Image:** `ghcr.io/dead-stock-doctor/dsd-pos-esl-mcp:<git sha>` (and `:main`)
+
+## Run
+
+```sh
+docker build -t dsd-pos-esl-mcp . && docker run --env-file .env -p 8105:8105 dsd-pos-esl-mcp
+# or the whole system: see dsd-platform (make clone-all && make up)
+```
+
+## Test
+
+```sh
+uv sync
+uv run ruff check .
+uv run pytest -q
+```
+
+<!-- /repo-header -->
+
 # pos_esl_mcp
 
 Shelf-label (ESL) and till actions as MCP tools (D59). The orchestrator sends every approved price through here.
