@@ -3,6 +3,14 @@
 
 Part of Dead Stock Doctor: the whole system, its docs and how to run it are in [dead-stock-doctor/dsd-platform](https://github.com/dead-stock-doctor/dsd-platform).
 
+**In short:**
+
+- MCP server that applies approved prices to the till (POS) and electronic shelf labels (ESL).
+- Only the orchestrator calls it, and only for approved actions.
+- Idempotent: the same action twice changes the label once.
+- Simulated adapters in this build.
+- Owner: team-orchestration.
+
 - **Owner:** Mohammad (B), team `@dead-stock-doctor/team-orchestration`
 - **Port:** 8105
 - **Image:** `ghcr.io/dead-stock-doctor/dsd-pos-esl-mcp:<git sha>` (and `:main`)
